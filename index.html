@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Hadassa Millena · Portfólio Profissional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, #0b0f15 0%, #1a1f2b 100%);
+      color: #e1e8f0;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background: rgba(18, 22, 30, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #a9c0ff, #d6b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cfd9e6;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.25s, transform 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #b9a9ff;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #dfe7ff, #cdb5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.4rem;
+      color: #b7c2d9;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-text p {
+      color: #b0bedd;
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #b0bedd;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      background: #1e2532;
+      color: #e9efff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      border: 1px solid #6d66f0;
+      color: white;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #5b52f0;
+      transform: translateY(-2px);
+    }
+
+    .btn:hover {
+      background: #2b3140;
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .avatar {
+      flex: 0 0 200px;
+      background: linear-gradient(135deg, #2d2f45, #1f1f33);
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .avatar i {
+      font-size: 6rem;
+      color: #d3c8ff;
+    }
+
+    section {
+      margin: 4.5rem 0;
+    }
+
+    h2 {
+      font-size: 2.1rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      border-left: 5px solid #6d66f0;
+      padding-left: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: rgba(20, 24, 33, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 1.6rem;
+      transition: transform 0.25s, box-shadow 0.3s;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 32px rgba(79, 70, 229, 0.2);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #f0f3ff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p, .card li {
+      color: #b1bedb;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #2d3250;
+      color: #cfd7ff;
+      padding: 0.25rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin: 0.3rem 0.2rem;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timeline-item {
+      border-left: 2px solid #4f46e5;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: #4f46e5;
+      border-radius: 50%;
+      position: absolute;
+      left: -7px;
+      top: 5px;
+    }
+
+    .timeline-date {
+      color: #a0aec0;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: #8892b0;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 680px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .btn-group, .contact-info {
+        justify-content: center;
+      }
+      .avatar {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <span class="logo"><i class="fas fa-code"></i> Hadassa Millena</span>
+      <nav class="nav-links">
+        <a href="#sobre"><i class="fas fa-user"></i> Sobre</a>
+        <a href="#experiencia"><i class="fas fa-briefcase"></i> Experiência</a>
+        <a href="#formacao"><i class="fas fa-graduation-cap"></i> Formação</a>
+        <a href="#projetos"><i class="fas fa-laptop-code"></i> Projetos</a>
+        <a href="#cursos"><i class="fas fa-certificate"></i> Cursos</a>
+        <a href="https://github.com/estherxp" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/hadassamillena" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="sobre" class="hero">
+      <div class="hero-text">
+        <h1>Hadassa Millena Silva dos Santos</h1>
+        <div class="subtitle">
+          <i class="fas fa-map-pin"></i> Assistente Administrativo · Ribeirão Pires - SP
+        </div>
+        <div class="contact-info">
+          <span class="contact-item"><i class="fas fa-phone"></i> (11) 94285-1072</span>
+          <span class="contact-item"><i class="fas fa-envelope"></i> hadassamillena61@gmail.com</span>
+          <span class="contact-item"><i class="fas fa-calendar"></i> 20 anos</span>
+        </div>
+        <p>
+          Profissional com experiência em administração e logística, atuando no controle de operações de transporte e remoção de veículos. 
+          Habilidade em comunicação com clientes corporativos, automação de planilhas e desenvolvimento de ferramentas para otimização de processos. 
+          Busco contribuir para o bom funcionamento das operações, oferecendo suporte eficiente às equipes.
+        </p>
+        <div class="btn-group">
+          <a href="https://github.com/estherxp" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/hadassamillena" target="_blank" class="btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="mailto:hadassamillena61@gmail.com" class="btn"><i class="fas fa-paper-plane"></i> E-mail</a>
+        </div>
+      </div>
+      <div class="avatar">
+        <i class="fas fa-user-astronaut"></i>
+      </div>
+    </section>
+
+    <!-- Objetivo Profissional -->
+    <section>
+      <h2><i class="fas fa-bullseye"></i> Objetivo Profissional</h2>
+      <div class="card">
+        <p style="font-size: 1.1rem;">
+          Atuar nas áreas administrativa, logística ou operacional, aplicando minhas habilidades em organização, comunicação e controle de processos. 
+          Busco contribuir para o bom funcionamento das operações, oferecendo suporte eficiente às equipes e aprimorando continuamente meus conhecimentos para crescer profissionalmente.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experiência Profissional -->
+    <section id="experiencia">
+      <h2><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
+      <div class="timeline-item">
+        <h3>Brasilcar Transportes de Veículos e Logística</h3>
+        <div class="timeline-date"><i class="far fa-calendar-alt"></i> Fevereiro/2024 — Atual</div>
+        <p><strong>Cargo:</strong> Assistente Administrativo</p>
+        <ul style="margin-top: 0.8rem; padding-left: 1.2rem; color: #b1bedb;">
+          <li>Controle e acompanhamento de veículos em processo de remoção, verificando liberações junto às oficinas.</li>
+          <li>Comunicação direta com clientes corporativos (locadoras e seguradoras), prestando suporte e atualizando status.</li>
+          <li>Contato com motoristas e bases de apoio para solucionar pendências e organizar coletas.</li>
+          <li>Envio e recebimento de e-mails operacionais, acompanhamento de relatórios e suporte administrativo.</li>
+          <li>Utilização das plataformas EVO Transportes, Umov.me e sistemas de rastreamento.</li>
+          <li>Desenvolvimento e automação de planilhas (Excel e Docs/Sheets) utilizando scripts.</li>
+          <li>Criação de sistemas e ferramentas internas para agilizar a operação logística.</li>
+          <li>Apoio à programação diária de guinchos com planejamento de rotas para cerca de 25 motoristas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formação Acadêmica -->
+    <section id="formacao">
+      <h2><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-school"></i> Ensino Médio Completo</h3>
+          <p>E.E. Senador Casemiro da Rocha</p>
+          <span class="badge">Conclusão em 2022</span>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-truck"></i> Técnico em Logística</h3>
+          <p>ETEC Profª Maria Cristina Medeiros</p>
+          <span class="badge">Conclusão prevista: 07/2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section>
+      <h2><i class="fas fa-star"></i> Habilidades</h2>
+      <div class="card">
+        <div class="skills-container">
+          <span class="badge"><i class="fas fa-check-circle"></i> Comunicação escrita e verbal</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Organização e atenção aos detalhes</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Adaptação a mudanças</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Excel e Docs/Sheets Avançado</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Automação com Scripts</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Pacote Office</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Resolução de pendências</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Tomada de decisões rápidas</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Proatividade e trabalho em equipe</span>
+          <span class="badge"><i class="fas fa-check-circle"></i> Comprometimento com prazos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos GitHub -->
+    <section id="projetos">
+      <h2><i class="fab fa-github"></i> Projetos no GitHub</h2>
+      <div class="grid-2" id="repo-container"></div>
+    </section>
+
+    <!-- Cursos Complementares -->
+    <section id="cursos">
+      <h2><i class="fas fa-certificate"></i> Cursos Complementares</h2>
+      <div class="grid-2" id="cursos-container"></div>
+    </section>
+
+    <!-- Idiomas -->
+    <section>
+      <h2><i class="fas fa-language"></i> Idiomas</h2>
+      <div class="card">
+        <h3>Inglês — Nível Básico</h3>
+        <p>Curso realizado na Escola Microlins (2023)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Hadassa Millena Silva dos Santos · Portfólio atualizado</p>
+  </footer>
+
+  <script>
+    (function() {
+      // Projetos do GitHub
+      const repos = [
+        {
+          name: "python",
+          description: "Primeiro curso de Python com atividades práticas realizadas durante o aprendizado.",
+          language: "Python",
+          url: "https://github.com/estherxp/python"
+        },
+        {
+          name: "Sistema de Gestão de Academia",
+          description: "Sistema para gestão de academia com controle de alunos e mensalidades.",
+          language: "HTML",
+          url: "https://github.com/estherxp/Sistema-Gestao-de-Academia"
+        },
+        {
+          name: "Sistema de Controle de Produtividade",
+          description: "Ferramenta para controle pessoal e aumento de produtividade.",
+          language: "HTML",
+          url: "https://github.com/estherxp/Sistema-de-Controle-Pessoal-Produtividade"
+        },
+        {
+          name: "Sistema de Guincho",
+          description: "Sistema para gerenciamento de serviços de guincho e remoção.",
+          language: "HTML",
+          url: "https://github.com/estherxp/Sistema-de-Guincho"
+        },
+        {
+          name: "Sistema de Análise Financeira",
+          description: "Análise financeira com JavaScript para controle de gastos.",
+          language: "JavaScript",
+          url: "https://github.com/estherxp/Sistema--de-Analise-Financeira"
+        },
+        {
+          name: "Sistema de Gestão Logística",
+          description: "Gestão logística completa para operações de transporte.",
+          language: "JavaScript",
+          url: "https://github.com/estherxp/Sistema-de-Gestao-Logistica-Completo"
+        }
+      ];
+
+      document.getElementById('repo-container').innerHTML = repos.map(repo => `
+        <div class="card">
+          <h3><i class="far fa-folder-open"></i> ${repo.name}</h3>
+          <span class="badge"><i class="fas fa-circle"></i> ${repo.language}</span>
+          <p>${repo.description}</p>
+          <a href="${repo.url}" target="_blank" rel="noopener" class="btn" style="padding:0.4rem 1.2rem; font-size:0.9rem; margin-top: 0.8rem;">
+            <i class="fab fa-github"></i> Ver repositório
+          </a>
+        </div>
+      `).join('');
+
+      // Cursos complementares
+      const cursos = [
+        { nome: "Auxiliar Administrativo", instituicao: "SENAI", ano: "2022" },
+        { nome: "Informática Básica", instituicao: "SENAI", ano: "2023" },
+        { nome: "Google Cloud Foundations", instituicao: "SENAI", ano: "2023" },
+        { nome: "AWS Cloud Practitioner", instituicao: "SENAI", ano: "2023" },
+        { nome: "Power BI", instituicao: "SENAI", ano: "2023" },
+        { nome: "Big Data e Data Analytics com Python", instituicao: "SENAI", ano: "2023" },
+        { nome: "Programação Mobile em Kotlin", instituicao: "SENAI", ano: "2023" },
+        { nome: "Lógica de Programação", instituicao: "Fundação Bradesco", ano: "2023" },
+        { nome: "Excel Básico", instituicao: "SENAI", ano: "2024" },
+        { nome: "Excel Avançado", instituicao: "SENAI", ano: "2024" },
+        { nome: "Logística Internacional", instituicao: "Sest Senat", ano: "2026" },
+        { nome: "IA Generativa Aplicada à Programação", instituicao: "SENAI", ano: "2026 (previsto)" }
+      ];
+
+      document.getElementById('cursos-container').innerHTML = cursos.map(curso => `
+        <div class="card">
+          <h3><i class="fas fa-bookmark"></i> ${curso.nome}</h3>
+          <p>${curso.instituicao}</p>
+          <span class="badge">${curso.ano}</span>
+        </div>
+      `).join('');
+
+      // Scroll suave
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
